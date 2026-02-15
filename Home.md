@@ -1,42 +1,42 @@
-# Kebab Project React
+# Rent App Vue
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/Kebab-Project-React/Build.yml?label=build&logo=github)](https://github.com/dawidolko/Kebab-Project-React/actions)
-[![License](https://img.shields.io/github/license/dawidolko/Kebab-Project-React)](https://github.com/dawidolko/Kebab-Project-React/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/Kebab-Project-React?style=social)](https://github.com/dawidolko/Kebab-Project-React/stargazers)
+[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/Rent-App-Vue/Build.yml?label=build&logo=github)](https://github.com/dawidolko/Rent-App-Vue/actions)
+[![License](https://img.shields.io/github/license/dawidolko/Rent-App-Vue)](https://github.com/dawidolko/Rent-App-Vue/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/dawidolko/Rent-App-Vue?style=social)](https://github.com/dawidolko/Rent-App-Vue/stargazers)
 
 ## Overview
 
-A modern restaurant website for a kebab shop built with React, featuring online menu, ordering system, and customer reviews. This single-page application provides an engaging user experience with interactive menu browsing, customizable orders, and seamless navigation for food delivery services.
+A comprehensive rental management application built with Vue.js, designed for property listings, booking management, and tenant-landlord interactions. This application provides a complete solution for managing rental properties, handling reservations, and tracking payment schedules.
 
 ### Key Features
 
-- 🍖 **Interactive Menu** - Browse kebabs and other dishes
-- 🛒 **Online Ordering** - Add items to cart and checkout
-- 🎨 **Modern Design** - Appetizing food presentation
-- 📱 **Responsive Layout** - Mobile-optimized experience
-- ⭐ **Customer Reviews** - Ratings and testimonials
-- 🕐 **Opening Hours** - Business information display
-- 📍 **Location Map** - Restaurant address integration
-- 💳 **Order Management** - Track and manage orders
+- 🏠 **Property Listings** - Browse and search available rentals
+- 📅 **Booking System** - Reserve properties with calendar integration
+- 💰 **Payment Tracking** - Manage rent and deposits
+- 👥 **User Roles** - Landlord and tenant dashboards
+- 🔍 **Advanced Filters** - Search by location, price, and amenities
+- 📊 **Analytics Dashboard** - Track occupancy and revenue
+- 📱 **Responsive Design** - Mobile-optimized interface
+- 🔐 **Authentication** - Secure user management
 
 ## Technology Stack
 
-- **React** - Frontend framework
-- **JavaScript** - Core programming language
+- **Vue.js** - Frontend JavaScript framework
+- **Vuex** - State management
+- **Vue Router** - Client-side routing
+- **Axios** - HTTP client
 - **CSS3** - Styling and animations
-- **React Router** - Navigation
-- **Context API** - State management
-- **HTML5** - Markup structure
+- **JavaScript** - Core programming language
 
 ## Project Structure
 
 ```
-Kebab-Project-React/
+Rent-App-Vue/
 ├── src/
 │   ├── components/
-│   ├── pages/
-│   ├── context/
-│   ├── styles/
+│   ├── views/
+│   ├── store/
+│   ├── router/
 │   └── assets/
 ├── public/
 └── README.md
@@ -46,16 +46,16 @@ Kebab-Project-React/
 
 ```bash
 # Clone repository
-git clone https://github.com/dawidolko/Kebab-Project-React.git
+git clone https://github.com/dawidolko/Rent-App-Vue.git
 
 # Navigate to project
-cd Kebab-Project-React
+cd Rent-App-Vue
 
 # Install dependencies
 npm install
 
 # Run development server
-npm start
+npm run serve
 
 # Build for production
 npm run build
