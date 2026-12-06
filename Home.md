@@ -1,71 +1,41 @@
-# Rent App Vue
+# Rent App
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/Rent-App-Vue/Build.yml?label=build&logo=github)](https://github.com/dawidolko/Rent-App-Vue/actions)
-[![License](https://img.shields.io/github/license/dawidolko/Rent-App-Vue)](https://github.com/dawidolko/Rent-App-Vue/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/Rent-App-Vue?style=social)](https://github.com/dawidolko/Rent-App-Vue/stargazers)
+Rent App is a one-page flat-finder built with Vue 3: a project slider, an apartment filter panel, project cards and an "about" section. Floor, area and price are range sliders; project, finishing standard and completion deadline are dropdowns. Every active criterion shows up as a labelled chip that can be cleared on its own, or all at once with "Clear All".
 
-## Overview
+It is a frontend-only demo. There is no backend: the apartment cards, project cards and counts are written directly into the components.
 
-A comprehensive rental management application built with Vue.js, designed for property listings, booking management, and tenant-landlord interactions. This application provides a complete solution for managing rental properties, handling reservations, and tracking payment schedules.
+**Live demo:** https://rent.dawidolko.pl
 
-### Key Features
+## Features
 
-- 🏠 **Property Listings** - Browse and search available rentals
-- 📅 **Booking System** - Reserve properties with calendar integration
-- 💰 **Payment Tracking** - Manage rent and deposits
-- 👥 **User Roles** - Landlord and tenant dashboards
-- 🔍 **Advanced Filters** - Search by location, price, and amenities
-- 📊 **Analytics Dashboard** - Track occupancy and revenue
-- 📱 **Responsive Design** - Mobile-optimized interface
-- 🔐 **Authentication** - Secure user management
+- Range sliders for floor (1-16), area (24-160 m²) and price, built on `@vueform/slider` (noUiSlider underneath)
+- Dropdowns for project, finishing standard and deadline (`vue-select`)
+- Active-filter chips with a per-chip clear and a "Clear All" button; the mobile "Filter" button shows how many filters are on
+- An "Advanced Filter" toggle that hides the less common controls
+- Reusable cards: `FlatCard` for apartments, `ProjectCard` for projects
+- SVG icons imported as files from `src/components/icons`
+- A build step that prerenders the page to static HTML and writes `sitemap.xml`
+- Skip link, focus outlines, reduced-motion support and an accessibility panel (`public/a11y/`)
 
-## Technology Stack
+## Tech stack
 
-- **Vue.js** - Frontend JavaScript framework
-- **Vuex** - State management
-- **Vue Router** - Client-side routing
-- **Axios** - HTTP client
-- **CSS3** - Styling and animations
-- **JavaScript** - Core programming language
+From [`package.json`](https://github.com/dawidolko/Rent-App-Vue/blob/main/package.json):
 
-## Project Structure
+| Area | Packages |
+| --- | --- |
+| Framework | Vue 3 (`^3.2.38`) |
+| Build | Vite 3, `@vitejs/plugin-vue`, Sass |
+| UI controls | `@vueform/slider`, `nouislider`, `vue-select` 4 beta |
+| Prerender | `playwright-core` (drives an installed Chrome) |
+| Lint / format | ESLint 8, `eslint-plugin-vue`, Prettier |
+| Publishing | GitHub Actions Pages workflow, `gh-pages` |
 
-```
-Rent-App-Vue/
-├── src/
-│   ├── components/
-│   ├── views/
-│   ├── store/
-│   ├── router/
-│   └── assets/
-├── public/
-└── README.md
-```
+## Pages
 
-## Quick Start
+- [[Getting Started|Getting-Started]]
+- [[Architecture]]
+- [[Deployment]]
+- [[FAQ]]
+- [[Support]]
 
-```bash
-# Clone repository
-git clone https://github.com/dawidolko/Rent-App-Vue.git
-
-# Navigate to project
-cd Rent-App-Vue
-
-# Install dependencies
-npm install
-
-# Run development server
-npm run serve
-
-# Build for production
-npm run build
-```
-
-## Author
-
-**Dawid Olko**
-- GitHub: https://github.com/dawidolko
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+License: MIT. The DM Sans font keeps its own SIL OFL licence, see [`CREDITS.md`](https://github.com/dawidolko/Rent-App-Vue/blob/main/CREDITS.md).
