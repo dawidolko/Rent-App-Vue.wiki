@@ -1,48 +1,65 @@
 # Architecture
 
+A static site built with Vite and Vue. Every page is written as HTML in both languages during the build, and a client script takes it over in the browser.
+
 ## Folder structure
 
 ```text
 Rent-App-Vue/
-├── index.html              # HTML shell, CSP meta tag, loads the a11y panel
-├── vite.config.js          # alias @ -> /src, dev server on port 8080
-├── public/                 # copied as-is: a11y panel, images, robots.txt, llms.txt, 404.html
+├── vite.config.ts          # development server that draws pages on request, client and server builds
+├── public/                 # copied as it is: font, icons, share pictures, a11y and support widgets, sw.js, CNAME
 ├── scripts/
-│   ├── prerender.mjs       # renders the built page in headless Chrome, writes static HTML + sitemap.xml
-│   └── routes.mjs          # site origin, route list, titles, descriptions, JSON-LD
-└── src/
-    ├── main.js             # creates the app, registers <v-select>, loads main.scss
-    ├── App.vue             # skip link, Header, Main, footer
-    ├── components/
-    │   ├── Header.vue      # navigation, opens SideMenu
-    │   ├── Main.vue        # <main>: Slider, Filter, Projects, About
-    │   ├── Slider.vue      # hero gallery
-    │   ├── Filter.vue      # sliders, dropdowns, filter chips, flat list
-    │   ├── Projects.vue    # project cards
-    │   ├── About.vue
-    │   ├── subforms/       # FlatCard, ProjectCard, SideMenu
-    │   └── icons/          # SVG icons
-    └── assets/             # images, DM Sans font, SCSS (base, main, select, slider, checkboxes)
+│   ├── prerender.mjs       # writes every page, sitemap.xml, robots.txt and llms.txt
+│   ├── serve.mjs           # serves dist/ the way GitHub Pages does
+│   ├── check-export.mjs    # reads the built pages and fails when one breaks a rule
+│   ├── check-browser.mjs   # clicks through the built site in a local Chrome, with axe
+│   ├── render-images.mjs   # share pictures, icons and screenshots
+│   └── fonts.py            # makes the font subset
+├── src/
+│   ├── client.ts           # entry point in the browser
+│   ├── App.vue             # header, note about the demonstration, page, footer
+│   ├── lib/                # logic without a page
+│   ├── content/            # en.ts, pl.ts and the guides in Markdown
+│   ├── components/         # building, plan, cards, filters, chart; controls are in ui/
+│   ├── pages/              # one component for each kind of page
+│   ├── server/             # used only during the build: page list, titles, structured data
+│   └── styles/             # plain CSS with variables for both themes
+└── tests/                  # building, numbers, list, content
 ```
 
 ## Main modules
 
-- **`Filter.vue`** holds all filter state in `data()`: `selected` (project, finish, deadline), `sliderValue` (floor, area, price) and `checkedFlats`. Before each update, `getFilters()` turns every non-default value into a chip (`{ name, value }`). `clearValue(name)` resets one criterion to its default and `clearValues()` resets all of them.
-- **`FlatCard.vue`** and **`ProjectCard.vue`** are presentational cards that take props (`text`, `color`, `flats` and so on).
-- **`Header.vue` / `SideMenu.vue`** handle the navigation and the side menu.
+| File in `src/lib` | What it does |
+| --- | --- |
+| [`building.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/building.ts) | The flats as rooms in metres; areas, prices, windows, furniture |
+| [`view.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/view.ts) | Turns metres into SVG paths of the house, open floors and the shadow |
+| [`sun.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/sun.ts) | Position of the sun and the hours it reaches a window |
+| [`label.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/label.ts) | Places room names away from furniture and doors |
+| [`loan.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/loan.ts) | Instalments, schedule and one-time costs of buying |
+| [`list.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/list.ts) | Filters, order and their form in the address |
+| [`routes.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/routes.ts) | Every address in both languages |
+| [`store.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/store.ts) | Saved flats, comparison and theme in local storage |
 
-The filter state is not connected to the list: `Filter.vue` renders two fixed `FlatCard`s and a fixed "963 apartments found" label, whatever the filters are set to.
+How the first three work together is described in [[Building Data|Building-Data]].
 
 ## Build flow
 
 ```mermaid
 flowchart LR
-  A[src/ Vue SFCs] -->|vite build| B[dist/ client bundle]
-  B -->|scripts/prerender.mjs| C[headless Chrome renders /]
-  C --> D[dist/index.html with real markup + head tags]
-  C --> E[dist/sitemap.xml]
-  D --> F[GitHub Pages]
-  E --> F
+  L[src/lib<br>building, view, sun, loan] --> V[src/pages<br>src/components]
+  T[src/content<br>texts and guides] --> V
+  V -->|vite build| B[dist/assets<br>scripts and styles]
+  V -->|vite build --ssr| R[.ssr/index.js]
+  B --> P[scripts/prerender.mjs]
+  R --> P
+  P --> O[dist/<br>HTML, sitemap.xml, robots.txt, llms.txt]
+  O --> G[GitHub Pages]
 ```
 
-`prerender.mjs` serves `dist/` on a random local port and blocks every request to other origins. For each route in `routes.mjs` it scrolls the page once, then saves the rendered HTML and inline CSS together with the title, description, canonical, Open Graph, Twitter and JSON-LD tags. The build fails if a route does not have exactly one `<h1>`. `routes.mjs` lists only `/`, and `notFound` is `null`, so no `404.html` is generated (the static `public/404.html` is copied instead).
+No browser is needed for the build. The browser loads the code of one kind of page and the texts of one language.
+
+## Addresses
+
+English pages start at `/`, Polish ones at `/pl/`. A flat has the address `/flats/3-02/` or `/pl/mieszkania/3-02/`. On the home page `#floor-3` opens a floor and `#3-02` a flat. A comparison can be sent as `/compare/?flats=3-02.4-01`.
+
+Pages of single flats and of saved flats are marked `noindex` and are not in the sitemap, because the flats are not real offers.

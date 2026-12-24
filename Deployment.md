@@ -1,6 +1,6 @@
 # Deployment
 
-The site is static and runs on GitHub Pages at https://rent.dawidolko.pl (custom domain in [`CNAME`](https://github.com/dawidolko/Rent-App-Vue/blob/main/CNAME)).
+The site is static and runs on GitHub Pages at https://rent.dawidolko.pl (custom domain in [`public/CNAME`](https://github.com/dawidolko/Rent-App-Vue/blob/main/public/CNAME), which the build copies into `dist/`).
 
 ## GitHub Actions: `Deploy to GitHub Pages`
 
@@ -8,29 +8,25 @@ File: [`.github/workflows/deploy.yml`](https://github.com/dawidolko/Rent-App-Vue
 
 **Triggers**
 
-- `push` to `main` or `master`
-- `pull_request` targeting `main` or `master`
+- `push` to `main`
+- `pull_request`
 - `workflow_dispatch` (manual run)
 
 **Jobs**
 
-1. `build` (ubuntu-latest): checkout, Node 18 with npm cache, `npm ci`, `npm run build` (Vite build plus prerender), then upload `./dist` as the Pages artifact.
-2. `deploy`: needs `build`, publishes the artifact with `actions/deploy-pages@v4` to the `github-pages` environment.
+1. `build` (ubuntu-latest): checkout, Node 24 with npm cache, `npm ci`, `npm run verify` (types, lint, tests, build, check of the built pages), then upload `dist` as the Pages artifact.
+2. `deploy`: needs `build`, publishes the artifact with `actions/deploy-pages@v5` to the `github-pages` environment.
 
-Permissions: `contents: read`, `pages: write`, `id-token: write`. Concurrency group `pages`, runs are not cancelled.
+A pull request runs only the checks; nothing is uploaded or published. When a check fails, the site stays as it was. The browser checks (`npm run test:browser`) are not part of the workflow and are run locally.
 
-## Manual alternative
+Permissions: `contents: read` for the workflow, `pages: write` and `id-token: write` only for `deploy`. Concurrency: one group for each branch or pull request, and a newer run cancels the older one.
 
-```bash
-npm run deploy
-```
-
-This builds and pushes `dist/` to the `gh-pages` branch with the `gh-pages` package. It is a separate path from the Actions workflow; which one the live site uses depends on the repository's Pages source setting.
+The repository's Pages source must be set to **GitHub Actions** (Settings > Pages > Source).
 
 ## Environment variables
 
-| Name | Used in | Purpose |
-| --- | --- | --- |
-| `CHROME_PATH` | `scripts/prerender.mjs` | Optional path to the Chrome binary used for prerendering. Without it the installed `chrome` channel is used. |
+The build reads no environment variables and the workflow uses no secrets. The variables of the local browser tools are listed in [[Getting Started|Getting-Started]].
 
-The app itself reads no environment variables and the workflow uses no secrets.
+## After a release
+
+The service worker fetches pages from the network first, so a new version appears without clearing the cache. To drop all old caches, raise `VERSION` in [`public/sw.js`](https://github.com/dawidolko/Rent-App-Vue/blob/main/public/sw.js).

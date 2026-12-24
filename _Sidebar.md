@@ -3,6 +3,7 @@
 - [[Home|Home]]
 - [[Getting Started|Getting-Started]]
 - [[Architecture|Architecture]]
+- [[Building Data|Building-Data]]
 - [[Deployment|Deployment]]
 - [[FAQ|FAQ]]
 - [[Support|Support]]

@@ -1,37 +1,49 @@
 # FAQ
 
-### Why does the list not change when I move a slider?
+### Are the flats real?
 
-The filters only drive the chips. `Filter.vue` always renders the same two `FlatCard`s and a hard-coded "963 apartments found" label. There is no data set to filter; it is a UI demo.
+No. The building, its address, flats, prices and states are invented. There is no seller and no agent, so nothing can be bought, rented or booked.
 
-### `npm run build` fails with a browser error. Why?
+### Where do the prices come from?
 
-The build runs `scripts/prerender.mjs`, which launches Chrome through `playwright-core`. It does not download a browser. Install Google Chrome or point `CHROME_PATH` at a Chrome/Chromium binary. `npm run dev` does not need a browser.
+From a simple rule in `src/lib/building.ts`: a price for a metre that depends on the floor, side, corner and type. It describes no market. See [[Building Data|Building-Data]].
 
-### The build fails with "has N h1 elements". What does that mean?
+### Does the mortgage calculator show offers of banks?
 
-The prerender step checks that each route renders exactly one `<h1>` and exits with code 1 if not. Keep a single `<h1>` on the page when you change components.
+No. The visitor types the rate. The value at the start is an example, and the page says so. Commission, insurance and changes of the rate are not counted.
 
-### Which port does the dev server use?
+### Are the costs of buying real?
 
-Port 8080 with `host: true` (set in `vite.config.js`), so it is also reachable from other devices on your network. `npm run preview` uses port 4173.
+They follow Polish acts and regulations checked on 24 December 2026, and the guide links to them. This is general information, not legal advice. When the law changes, update `src/lib/loan.ts` together with `costs.md` in both languages in [`src/content/guides`](https://github.com/dawidolko/Rent-App-Vue/tree/main/src/content/guides).
 
-### Does `npm run lint` change my files?
+### Do I need Chrome to build the site?
 
-Yes. The script passes `--fix`, so ESLint and the Prettier config rewrite files in place.
+No. Since version 2.0.0 the pages are drawn by Vue in Node.js. A local Chrome is needed only for `npm run test:browser` and `npm run images`.
 
 ### Which Node version should I use?
 
-The README says Node.js 18 or newer and the workflow builds on Node 18. There is no `engines` field or `.nvmrc`.
+22.18 or newer, as `engines` in `package.json` says. The tests are TypeScript files that Node.js runs directly. The workflow uses Node.js 24.
 
-### Does the deploy workflow run on pull requests?
+### Which port does the dev server use?
 
-Yes. It triggers on `pull_request` to `main`/`master` as well as on push, and the `deploy` job has no branch condition.
+5173. `npm run preview` uses 4173, or the port in the variable `PORT`.
+
+### Does `npm run lint` change my files?
+
+No. It only reports faults.
+
+### Where are saved flats kept?
+
+In the local storage of the browser (`rentapp.saved`, `rentapp.compared`, `rentapp.theme`). They are not sent anywhere. A comparison can be shared by its address.
+
+### Why are single flats missing from search engines?
+
+They are marked `noindex` on purpose, because invented flats should not appear as offers.
 
 ### Can I load external images or scripts?
 
-Not without editing `index.html`. A Content-Security-Policy meta tag limits scripts, images, fonts and connections to `'self'` (plus `data:` for images and fonts).
+Not without changing the policy in `scripts/prerender.mjs`. The Content-Security-Policy allows scripts, fonts and connections only from the site itself, and images also from `data:` addresses.
 
-### Where do I change the page title or description?
+### Where do I change texts, titles and descriptions?
 
-In `scripts/routes.mjs`. The prerender step writes those values into the built `index.html`, replacing the ones in the source `index.html`.
+Texts are in `src/content/en.ts` and `src/content/pl.ts`, and both languages need the same parts. Titles and descriptions of the pages are in `src/server/index.ts`, those of the guides in `src/content/guides.ts`.
