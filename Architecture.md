@@ -13,7 +13,7 @@ Rent-App-Vue/
 │   ├── serve.mjs           # serves dist/ the way GitHub Pages does
 │   ├── check-export.mjs    # reads the built pages and fails when one breaks a rule
 │   ├── check-browser.mjs   # clicks through the built site in a local Chrome, with axe
-│   ├── render-images.mjs   # share pictures, icons and screenshots
+│   ├── render-images.mjs   # icons and screenshots
 │   └── fonts.py            # makes the font subset
 ├── src/
 │   ├── client.ts           # entry point in the browser

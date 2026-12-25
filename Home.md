@@ -1,5 +1,7 @@
 # Rent App
 
+![Rent App: a picture of the project above a band with its logo, its name and rent.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/Rent-App-Vue/images/banner.jpg)
+
 Rent App is a demonstration of choosing a flat on the building itself, made with Vue 3 and TypeScript. Click a floor and the ones above it lift off, click a flat and see its plan, price and state.
 
 The building, its address, the 36 flats, their prices and states are invented, and every page says so. Nothing can be bought, rented or booked. What is counted is real: areas, plans, the drawing, prices and hours of sun come from one data set in metres, see [[Building Data|Building-Data]].
@@ -17,6 +19,12 @@ The building, its address, the 36 flats, their prices and states are invented, a
 - Mortgage calculator with equal and falling instalments, extra payments, a schedule by year and the formula; the visitor types the rate, and the site knows no bank
 - One-time costs of buying a flat in Poland, with links to the acts, and four guides
 - English and Polish, light and dark theme, an accessibility panel, web app manifest and service worker
+
+![The third floor open, with the plan and the price of flat 3.02](https://raw.githubusercontent.com/dawidolko/Rent-App-Vue/main/docs/screenshots/floor.webp)
+
+![The list of flats with filters](https://raw.githubusercontent.com/dawidolko/Rent-App-Vue/main/docs/screenshots/flats.webp)
+
+![Three flats next to each other at one scale](https://raw.githubusercontent.com/dawidolko/Rent-App-Vue/main/docs/screenshots/compare.webp)
 
 ## Tech stack
 

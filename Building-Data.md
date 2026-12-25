@@ -29,6 +29,8 @@ The area of a room is the area of its shape less 6 cm along its whole outline, w
 
 [`FlatPlan.vue`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/components/FlatPlan.vue) draws the same rooms, openings and furniture as SVG. North is up. In the comparison the plans get one common width in metres, so a larger room looks larger. [`label.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/label.ts) looks for a place for each room name where it covers the least furniture and no swinging door.
 
+![The plan of flat 1.03 with sizes in metres](https://raw.githubusercontent.com/dawidolko/Rent-App-Vue/main/docs/screenshots/flat.webp)
+
 ## Prices
 
 For a flat for sale the price of a metre is a sum, in zloty:
@@ -51,6 +53,8 @@ A monthly rent is the area times (43 + 0.8 for each floor + the type amount divi
 
 [`view.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/view.ts) turns a point in metres into a point of the picture with a fixed parallel projection. The house is seen from the south-east; turning it shows the opposite corner. When a floor is chosen, the floors above are left out and its walls are cut at 1.15 m, so the rooms can be seen.
 
+![The building with lit windows of free flats](https://raw.githubusercontent.com/dawidolko/Rent-App-Vue/main/docs/screenshots/home.webp)
+
 ## Sun
 
 [`sun.ts`](https://github.com/dawidolko/Rent-App-Vue/blob/main/src/lib/sun.ts) counts the height and direction of the sun for a latitude of 52 degrees, on the longest day, at the equinox and on the shortest day. Hours are solar, so the sun is highest at 12. The day is checked in steps of five minutes.
@@ -63,6 +67,8 @@ A monthly rent is the area times (43 + 0.8 for each floor + the type amount divi
 | North | 6.8 h | 0 h | 0 h |
 
 The same position sets the light on the walls and the shadow of the house. Trees, clouds and other buildings are not counted.
+
+![The guide to sunlight with hours for each side](https://raw.githubusercontent.com/dawidolko/Rent-App-Vue/main/docs/screenshots/sunlight.webp)
 
 ## Changing the building
 

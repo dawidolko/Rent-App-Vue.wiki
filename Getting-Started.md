@@ -31,7 +31,7 @@ From [`package.json`](https://github.com/dawidolko/Rent-App-Vue/blob/main/packag
 | `npm run test:export` | Reads the built pages in `dist/`: titles, links, languages, structured data, sitemap |
 | `npm run verify` | Types, lint, tests, build and the check of the built pages, in this order |
 | `npm run test:browser` | Clicks through the built site and runs axe |
-| `npm run images` | Draws the share pictures, icons and screenshots again |
+| `npm run images` | Draws the icons and screenshots again |
 
 Run `npm run verify` before a pull request. The workflow runs the same command.
 
